@@ -1,13 +1,5 @@
-/* cart.js
-   - Functions are now global to be accessible by onclick.
-   - Standard item prices are "premade" (hard-coded).
-   - Custom cake prices are calculated.
-*/
-
-// Define the base URL for your API
 const API_BASE = "http://127.0.0.1:5000";
 
-// --- PREMADE PRICES ARE BACK ---
 const pricesByName = {
     "Chocolate Raspberry Mousse Cake": 500, "Chocolate Berry Cake": 500, "Carrot Cake": 400,
     "Mango Cake": 420, "Simple Chocolate Fudge Cake": 430, "Strawberry Mousse Cake": 480,
@@ -20,8 +12,6 @@ const pricesByName = {
     "Donuts": 130, "Laddu": 110, "Egg Tarts": 120, "Macarons": 150, "New York Style Bagels": 140, "Strawberry Pie": 160
 };
 
-// --- THIS IS THE FIX ---
-// A reverse map to find the ID (e.g., 'slide-3') from the name
 const idByName = {
     "Chocolate Berry Cake": "slide-1", "Carrot Cake": "slide-2", "Chocolate Raspberry Mousse Cake": "slide-3", "Mango Cake": "slide-4", "Simple Chocolate Fudge Cake": "slide-5", "Strawberry Mousse Cake": "slide-6",
     "Apple Pie Cupcake": "slide-2-1", "Coconut Cream Cupcake": "slide-2-2", "Cookie Butter Cupcake": "slide-2-3", "Green Dream Pistachio Cupcake": "slide-2-4", "Ice Cream Cupcake": "slide-2-5", "Jam Donut Cupcake": "slide-2-6",
@@ -36,7 +26,6 @@ function _readCart() { return JSON.parse(localStorage.getItem('cart')) || []; }
 function _writeCart(cart) { localStorage.setItem('cart', JSON.stringify(cart)); }
 
 /* ---------- Cart API ---------- */
-// --- THIS FUNCTION IS FIXED ---
 function addToCart(productName) {
     // 1. Find the product name and base price
     let name = productName;
@@ -180,22 +169,18 @@ function recalculatePrice(item) {
     
     if (item.options) {
         let finalPrice = item.base_price; // Start with the base
-        
-        // Add size upcharge
+
         if (item.options.size === 'medium') finalPrice += 100;
         if (item.options.size === 'large') finalPrice += 200;
-        
-        // Add message upcharge
+
         if (item.options.message && item.options.message !== "") finalPrice += 50;
         
         return finalPrice;
     }
     
-    // Fallback for any old items
     return item.base_price;
 }
 
-// --- NEW FUNCTION: Called by the new in-cart form ---
 function updateCartItemOptions(index) {
     const cart = _readCart();
     if (!cart[index]) return;
@@ -219,8 +204,6 @@ function updateCartItemOptions(index) {
 
 
 function changeQuantity(index, delta) {
-  // This function is now deprecated by the new design
-  // but we keep removeFromCart
 }
 
 function removeFromCart(index) {
@@ -336,9 +319,7 @@ function toast(msg, ms = 1500) {
   t._timer = setTimeout(() => (t.style.opacity = '0'), ms);
 }
 
-/* ---------- Init ---------- */
-// This is the only part that needs to wait for the DOM
+
 document.addEventListener('DOMContentLoaded', () => {
   updateCartCount();
-  // `loadCartItemsForCartPage` is called from cart.html body's `onload`
 });  

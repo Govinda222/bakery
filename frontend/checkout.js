@@ -1,7 +1,3 @@
-// checkout.js
-// Usage: include this file on the cart page. It exposes proceedToCheckout()
-// and automatically hooks a button with id="checkoutBtn" if present.
-
 (function () {
   // ----- Helpers -----
   function getAuthToken() {
@@ -24,22 +20,15 @@
   }
 
   function openLoginForCheckout() {
-    // call global modal opener; pass returnTo so user returns to cart after login
     if (typeof window.openLoginModal === 'function') {
-      // open as customer by default
-      // ensure the page returns to itself (so proceed can retry)
       const returnTo = window.location.pathname + window.location.search;
-      // Some modal opener may ignore return param — we still rely on localStorage token
       window.openLoginModal('customer');
-      // nothing else to do — the user must login and then click Checkout again
-      // Alternatively you could poll localStorage to auto-retry (doing below)
       pollForTokenThenCheckout();
     } else {
       alert('Login modal not available. Please sign in first.');
     }
   }
 
-  // Polls for token for up to 10s and if found will call proceedToCheckout(true)
   function pollForTokenThenCheckout() {
     const start = Date.now();
     const interval = setInterval(() => {
@@ -66,17 +55,11 @@
         // ignore parse errors
       }
     }
-    // fallback: try to build from DOM (if your cart renders JS objects on page)
-    // As last resort return empty
     return [];
   }
 
   function normalizeItemsForApi(items) {
-    // Expect each item to contain either product_id OR data_product_id, quantity
-    // if your items are stored differently, tweak this function accordingly.
     return items.map(it => {
-      // possible shapes:
-      // { id, product_id, data_product_id, qty, quantity, price }
       const product_id = it.product_id || it.id || null;
       const data_product_id = it.data_product_id || it.dataProductId || it.data_product || null;
       const quantity = it.quantity || it.qty || it.count || 1;
@@ -155,7 +138,6 @@
         const err = await resp.json().catch(()=>({}));
         const msg = err.msg || err.message || `Order failed (${resp.status})`;
         showToast(msg, true);
-        // if 401, token might be invalid; remove and ask login
         if (resp.status === 401 || resp.status === 403) {
           localStorage.removeItem('wisk_user');
           localStorage.removeItem('token');
@@ -169,7 +151,6 @@
     }
   }
 
-  // ----- Auto hook button with id checkoutBtn if exists -----
   document.addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('checkoutBtn') || document.getElementById('proceedToCheckoutBtn') || document.querySelector('[data-action="checkout"]');
     if (btn) {

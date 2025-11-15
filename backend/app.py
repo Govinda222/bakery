@@ -52,16 +52,13 @@ def create_app(config_object=Config):
     @app.route("/health")
     def health():
         return {"status": "ok"}
-
-    # --- THIS IS THE FIX ---
-    # This route lets the browser securely access the images
+    
     @app.route('/uploads/<path:filename>')
     def serve_upload(filename):
         return send_from_directory(
-            app.config['UPLOAD_FOLDER'], # <-- Fixed from UPLOAD_FLOOR
+            app.config['UPLOAD_FOLDER'], 
             filename
         )
-    # --- END FIX ---
 
     return app
 

@@ -11,5 +11,4 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "change-me")
     
-    # --- ADD THIS LINE ---
     UPLOAD_FOLDER = os.path.join(basedir, 'uploads')

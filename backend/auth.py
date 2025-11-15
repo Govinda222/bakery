@@ -18,7 +18,7 @@ def register():
     username = data.get('username')
     phone = data.get('phone')        
     address = data.get('address')
-    role = data.get('role', 'customer') # <-- Get the role
+    role = data.get('role', 'customer')
 
     if not email or not password or not username:
         return jsonify({"msg": "Email, password, and username are required"}), 400
@@ -67,14 +67,9 @@ def login():
     if not user or not user.check_password(password):
         return jsonify({"msg": "bad credentials"}), 401
 
-    # Check if user is trying to log in with the correct role UI
     if role and user.role != role:
         return jsonify({"msg": f"Login failed. You are not registered as a '{role}'."}), 403
-
-    # Convert user.id to a string for the token
     token = create_access_token(identity=str(user.id), expires_delta=timedelta(days=7))
-    
-    # Return the full user object
     return jsonify({
         "access_token": token, 
         "user": user.to_dict()

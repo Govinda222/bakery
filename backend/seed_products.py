@@ -2,7 +2,6 @@
 from app import db # Changed import
 from models import Product
 
-# --- MOVED ALL LOGIC INTO THIS FUNCTION ---
 def seed_all():
     """
     Seeds the database with all products.

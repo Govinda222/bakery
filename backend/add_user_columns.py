@@ -1,6 +1,3 @@
-# add_user_columns.py
-# Run: python add_user_columns.py
-
 from extensions import db
 import sqlalchemy as sa
 

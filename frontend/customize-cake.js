@@ -116,7 +116,6 @@ async function uploadImage() {
   }
 }
 
-// REPLACE existing addToCart() with this version
 function addToCart(redirect = true) {
   const details = {
     size: sizeSelect.value,
@@ -146,7 +145,6 @@ function addToCart(redirect = true) {
   // UX feedback
   statusMsg.textContent = 'Added to cart';
 
-  // Redirect to cart if requested (true by default)
   if (redirect) {
     // small timeout to ensure storage flush in all browsers (very safe)
     setTimeout(() => {
@@ -155,7 +153,6 @@ function addToCart(redirect = true) {
   }
 }
 
-// Live preview for local image
 fileInput.addEventListener("change", e => {
   const file = e.target.files[0];
   if (file) {
@@ -166,7 +163,7 @@ fileInput.addEventListener("change", e => {
   }
 });
 
-// Recalculate when user changes options
+
 [
   nameInput,
   sizeSelect,
@@ -184,11 +181,10 @@ uploadBtn.addEventListener("click", e => {
   uploadImage();
 });
 
-// REPLACE existing addToCartBtn click handler with this
+
 addToCartBtn.addEventListener('click', (e) => {
   e.preventDefault();
 
-  // Ensure currentCustom details are up to date
   currentCustom.custom_details = currentCustom.custom_details || {};
   currentCustom.custom_details.options = {
     choco_drip: !!optChoco.checked,
