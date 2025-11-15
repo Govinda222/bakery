@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders | Whisk Crumble</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body {
+      background: #fff7f7;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 20px;
+      color: #333;
+    }
+
+    .order-card {
+      background: #fff0f0;
+      border-radius: 10px;
+      margin: 20px auto;
+      padding: 16px 20px;
+      max-width: 1100px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .order-meta {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: #065f46;
+      background: #ecfdf5;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .order-customer {
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .order-items {
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.05);
+      flex-wrap: wrap;
+    }
+
+    .order-item img {
+      width: 90px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+
+    .order-total {
+      text-align: right;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 10px;
+    }
+
+    .order-actions {
+      text-align: right;
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-accept {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-reject {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-accept:hover { background: #15803d; }
+    .btn-reject:hover { background: #b91c1c; }
+
+    #orders-list p {
+      text-align: center;
+      color: #555;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Orders</h1>
+  </header>
+
+  <main>
+    <section id="orders-page" style="max-width:1100px;margin:18px auto;padding:12px;">
+      <div id="orders-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:5000";
+
+    function getUser() {
+      try {
+        const raw = localStorage.getItem("wisk_user");
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+
+    function getToken() {
+      const u = getUser();
+      return u && (u.token || u.access_token);
+    }
+
+    async function fetchOrders() {
+      const token = getToken();
+      const headers = {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {})
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/orders`, { headers });
+        if (!res.ok) {
+          document.getElementById("orders-list").innerHTML =
+            "<p>Failed to load orders. Please login again.</p>";
+          return;
+        }
+        const data = await res.json();
+        renderOrders(data);
+      } catch (err) {
+        console.error(err);
+        document.getElementById("orders-list").innerHTML =
+          "<p>Error loading orders. See console.</p>";
+      }
+    }
+
+    function safeNumber(v) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function escapeHtml(str) {
+      if (!str && str !== 0) return "";
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    // Convert options object -> readable "choco drip, fruit top"
+    function formatOptions(options) {
+      if (!options || typeof options !== "object") return "None";
+      const parts = Object.entries(options)
+        .filter(([k,v]) => !!v)
+        .map(([k]) => k.replace(/_/g, " "));
+      return parts.length ? parts.join(", ") : "None";
+    }
+
+    // Accepts customDetails as object or JSON string. Returns HTML string excluding image fields.
+    function renderCustomDetailsPreview(customDetails) {
+      if (!customDetails) return "";
+      let obj = customDetails;
+      if (typeof customDetails === "string") {
+        try { obj = JSON.parse(customDetails); } catch (e) { obj = customDetails; }
+      }
+      if (!obj || typeof obj !== "object") return escapeHtml(String(obj));
+
+      const parts = [];
+      if (obj.flavor) parts.push(`<strong>flavor:</strong> ${escapeHtml(obj.flavor)}`);
+      if (obj.message) parts.push(`<strong>message:</strong> ${escapeHtml(obj.message)}`);
+      if (obj.options) parts.push(`<strong>options:</strong> ${escapeHtml(formatOptions(obj.options))}`);
+      if (obj.size) parts.push(`<strong>size:</strong> ${escapeHtml(obj.size)}`);
+      return parts.join(" • ");
+    }
+
+    // Get image URL if present (full URL or server path)
+    function getImageUrlFromCustom(customDetails) {
+      if (!customDetails) return null;
+      let obj = customDetails;
+      if (typeof customDetails === "string") {
+        try { obj = JSON.parse(customDetails); } catch (e) { obj = customDetails; }
+      }
+      if (!obj || typeof obj !== "object") return null;
+      if (obj.image_url) return obj.image_url;
+      if (obj.image_path) return `${API_BASE}${obj.image_path}`;
+      return null;
+    }
+
+    function renderOrders(orders) {
+      const container = document.getElementById("orders-list");
+      const user = getUser();
+      const role = user?.role || "customer";
+      if (!container) return;
+
+      if (!orders || orders.length === 0) {
+        container.innerHTML = "<p>No orders found.</p>";
+        return;
+      }
+
+      container.innerHTML = "";
+
+      orders.forEach(order => {
+        let total = order.total_amount != null ? safeNumber(order.total_amount) : 0;
+        if (!total && Array.isArray(order.items)) {
+          total = order.items.reduce(
+            (s, it) => s + safeNumber(it.price) * safeNumber(it.quantity),
+            0
+          );
+        }
+
+        const custName = order.customer_name || order.customer?.username || "Guest";
+        const custPhone = order.customer_phone || order.customer?.phone || "—";
+        const custAddress = order.customer_address || order.customer?.address || "—";
+
+        const card = document.createElement("div");
+        card.className = "order-card";
+
+        // Build items HTML safely
+        let itemsHtml = "";
+        if (Array.isArray(order.items) && order.items.length > 0) {
+          order.items.forEach(it => {
+            const imgUrl = getImageUrlFromCustom(it.custom_details);
+            const imageHtml = imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="item">` : "";
+            const name = escapeHtml(it.product_name || it.name || "Item");
+            const qty = safeNumber(it.quantity);
+            const price = safeNumber(it.price);
+            const lineTotal = (price * qty).toFixed(2);
+            const customPreview = it.custom_details ? renderCustomDetailsPreview(it.custom_details) : "";
+
+            itemsHtml += `
+              <div class="order-item">
+                <div style="display:flex;align-items:center;">
+                  ${imageHtml}
+                  <div>
+                    <div style="font-weight:600;">${name}</div>
+                    <div style="font-size:0.9rem;color:#444;">(ID: ${escapeHtml(String(it.product_id || it.id || ''))})</div>
+                    ${ customPreview ? `<div style="margin-top:6px;font-size:0.9rem;color:#333;">${customPreview}</div>` : '' }
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div>Qty: ${qty} @ ₹${price.toFixed(2)}</div>
+                  <div style="font-weight:600;margin-top:6px;">₹${lineTotal}</div>
+                </div>
+              </div>
+            `;
+          });
+        } else {
+          itemsHtml = "<p style='padding:8px;'>No items</p>";
+        }
+
+        // Compose card innerHTML
+        card.innerHTML = `
+          <div class="order-header">
+            <div>
+              <h2 style="margin:0;">Order #${escapeHtml(String(order.id))}</h2>
+              <div class="order-meta">${new Date(order.created_at).toLocaleString()}</div>
+            </div>
+            <div><span class="status-badge">${escapeHtml(order.status || 'pending')}</span></div>
+          </div>
+
+          <div class="order-customer">
+            <strong>Customer Details</strong>
+            <div style="margin-top:6px;">
+              <div><strong>Name:</strong> ${escapeHtml(custName)}</div>
+              <div><strong>Phone:</strong> ${escapeHtml(custPhone)}</div>
+              <div><strong>Address:</strong> ${escapeHtml(custAddress)}</div>
+            </div>
+          </div>
+
+          <div class="order-items">
+            ${itemsHtml}
+          </div>
+
+          <div class="order-total">Total: ₹${safeNumber(total).toFixed(2)}</div>
+
+          ${ ["baker","admin"].includes(role) ? `
+            <div class="order-actions">
+              <button class="btn-accept" data-id="${escapeHtml(String(order.id))}">Accept</button>
+              <button class="btn-reject" data-id="${escapeHtml(String(order.id))}">Reject</button>
+            </div>` : '' }
+        `;
+
+        container.appendChild(card);
+      });
+
+      // Hook up buttons for baker/admin
+      if (["baker", "admin"].includes(getUser()?.role)) {
+        document.querySelectorAll(".btn-accept").forEach(btn => {
+          btn.addEventListener("click", () =>
+            updateOrderStatus(btn.dataset.id, "accepted")
+          );
+        });
+        document.querySelectorAll(".btn-reject").forEach(btn => {
+          btn.addEventListener("click", () =>
+            updateOrderStatus(btn.dataset.id, "rejected")
+          );
+        });
+      }
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      const token = getToken();
+      if (!token) {
+        alert("Login required");
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/api/orders/${orderId}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({ status: newStatus })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert(`Order #${orderId} marked as ${newStatus}`);
+          fetchOrders();
+        } else {
+          alert(data.msg || data.error || "Failed to update order");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error updating order");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", fetchOrders);
+  </script>
+</body>
+</html>

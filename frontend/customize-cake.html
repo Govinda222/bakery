@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize Cake | Whisk Crumble</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #fff7f7;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 16px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 8px;
+    }
+
+    .preview {
+      width: 100%;
+      height: 220px;
+      border: 1px dashed #ccc;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-top: 10px;
+      background: #fafafa;
+    }
+
+    .btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: #0b84ff;
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: #fff;
+      border: 1px solid #ccc;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .small-muted {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Customize Your Cake</h1>
+    <div class="grid">
+      <!-- Left Side -->
+      <div class="card">
+        <label for="cake-name">Cake Name</label>
+        <input id="cake-name" type="text" value="Custom Cake" />
+
+        <label for="size-select">Choose Size</label>
+        <select id="size-select">
+          <option value="small" data-mult="1">Small (Base)</option>
+          <option value="medium" data-mult="1.4">Medium (+40%)</option>
+          <option value="large" data-mult="1.9">Large (+90%)</option>
+        </select>
+
+        <label for="flavor-select">Choose Flavor</label>
+        <select id="flavor-select">
+          <option value="vanilla">Vanilla</option>
+          <option value="chocolate" selected>Chocolate</option>
+          <option value="red velvet">Red Velvet</option>
+          <option value="strawberry">Strawberry</option>
+        </select>
+
+        <label for="cake-message">Message on Cake</label>
+        <input id="cake-message" type="text" placeholder="Happy Birthday!" />
+
+        <label>Extras</label>
+        <div>
+          <label><input type="checkbox" id="option-choco-drip" data-price="80"> Chocolate Drip (+₹80)</label><br>
+          <label><input type="checkbox" id="option-fruit-top" data-price="120"> Fresh Fruits (+₹120)</label><br>
+          <label><input type="checkbox" id="option-custom-message" data-price="50"> Fancy Message (+₹50)</label>
+        </div>
+
+        <label for="qty">Quantity</label>
+        <input id="qty" type="number" min="1" value="1" />
+
+        <label for="file-input">Upload Reference Image</label>
+        <input id="file-input" type="file" accept="image/*" />
+        <img id="image-preview" class="preview" src="" alt="Preview" />
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+          <div>
+            <div class="small-muted">Base Price:</div>
+            <div class="price" id="price-display">₹800.00</div>
+          </div>
+          <div>
+            <button id="upload-btn" class="btn btn-ghost">Upload Image</button>
+            <button id="add-to-cart" class="btn btn-primary">Add to Cart</button>
+          </div>
+        </div>
+
+        <p id="status-msg" class="small-muted" style="margin-top:10px;"></p>
+      </div>
+
+      <!-- Right Side (Preview) -->
+      <div class="card">
+        <h3>Live Preview</h3>
+        <img id="mini-image" src="" alt="Preview" class="preview" />
+        <h3 id="mini-title" style="margin:8px 0 0;">Custom Cake</h3>
+        <p id="mini-sub" class="small-muted">Chocolate • Small</p>
+        <p id="mini-note" class="small-muted"></p>
+        <p class="price" id="mini-price">₹800.00</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="customize-cake.js"></script>
+</body>
+</html>

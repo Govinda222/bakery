@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart | Wisk & Crumble</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cart.js"></script>
+</head>
+<body onload="loadCartItemsForCartPage(); updateCartCount();">
+  <h1 class="cart-page-title">Your Cart</h1>
+
+  <div id="cart-items"></div>
+
+  <div class="cart-actions">
+    <button class="btn-primary" onclick="proceedToCheckout()">Proceed to Checkout</button>
+    <button class="btn-primary" onclick="window.location.href='index.html'">Continue Shopping</button>
+    <button class="btn-clear" onclick="confirmClearCart()">Clear Cart</button>
+  </div>
+</body>
+</html>

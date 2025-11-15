@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisk & Crumble</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script defer src="cart.js"></script>
+</head>
+<body>
+    <div id="container">
+        <div class="up-arrow">
+            <a href="#container"><i class="fa-solid fa-angle-up"></i></a>
+        </div>
+        <header>
+            <a href="#"><img id="logo" src="./images/logo.png" alt="Wisk & Crumble"></a>
+            <input type="checkbox" id="check">
+            <label for="check" class="icons">
+                <i id="menu" class='bx bx-menu '></i>
+                <i id="close" class='bx bx-x'></i>
+            </label>
+            <nav>
+                <ul>
+                    <li class="nav-links"><a class="links" href="#home">Home</a></li>
+                    <li class="nav-links"><a class="links" href="#Catalogue">Catalogue</a></li>
+                    
+                    <li class="nav-links"><a class="links" href="customize-cake.html">Customize</a></li>
+                    
+                    <li class="nav-links"><a class="links" href="#About">About</a></li>
+                    <li class="nav-links"><a class="links" href="#contact-us">Contact Us</a></li>
+                </ul>
+
+                <div class="nav-right">
+                  <div class="login-dropdown" id="loginDropdown">
+                    <button id="loginBtn" class="login-btn">Login <i class="fa-solid fa-caret-down"></i></button>
+                    <div class="login-menu" id="loginMenu" aria-hidden="true">
+                      <button class="login-option" data-role="customer">Login as Customer</button>
+                      <button class="login-option" data-role="baker">Login as Baker</button>
+                      <button id="register-btn" class="login-option">Register</button>
+                    </div>
+                  </div>
+
+                  <div class="cart-container">
+                      <a class="cart" href="cart.html">
+                        <i class="fa-solid fa-cart-shopping cart-icon"></i>
+                        <span>Cart (<span id="cart-count">0</span>)</span>
+                      </a>
+                  </div>
+                </div>
+
+            </nav>
+         </header>
+        <section id="home">
+            <div id="home-div" class="home-div">
+                <h1>Wisk & Crumble</h1>
+                <p>
+                    Where every swirl of frosting and every golden crumble tells a story. <br>
+                    From oven-fresh cakes to melt-in-your-mouth cookies, we bring you the sweet comfort of home in every bite.
+                </p>
+                <a class="order" href="">Order Now</a>
+            </div>
+            <div id="home-div2" class="home-div">
+                <img class="back-img" src="./images/home-main-back.png" alt="">
+                <img class="front-img" src="./images/home-main-front.png" alt="">
+            </div>
+        </section>
+        <section id="Catalogue">
+            <div class="catalogue-section Catalogue-heading">
+                <h1>Catalogue</h1>
+                <h4>Wisk & Crumbles</h4>
+            </div>
+            <div  class="catalogue-section Catalogue">
+                <div class="images">
+                    <a href="#cake-section" class="image-item">Cakes</a>
+                    <a href="#cookie-section" class="image-item">Cookies</a>
+                    <a href="#cupcake-section" class="image-item">Cupcakes</a>
+                    <a href="#brownie-section" class="image-item">Brownies</a>
+                    <a href="#others" class="image-item">More</a>
+                </div>
+            </div>
+        </section>
+        <section id="cake-section" class="product-section">
+            <div class="cake-heading">
+                <h1>Cakes <span>from Wisk & Crumbles</span></h1>
+                <a href="#">
+                    <span>Explore More</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+            <div class="cake-slider">
+                <div class="slides-div product-card" id="slide-1" data-product-id="slide-1">
+                    <img src="images/cakes/Chocolate Berry Cake.jpeg" alt="" class="img" id="img1">
+                    <div class="img-details">
+                        <a href="#">Chocolate Berry Cake</a>
+                        <button class="add-cart-btn" onclick="addToCart('Chocolate Berry Cake')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-2" data-product-id="slide-2">
+                    <img src="images/cakes/Carrot Cake.jpeg" alt="" class="img" id="img2">
+                    <div class="img-details">
+                    <a href="#">Carrot Cake</a>
+                    <button class="add-cart-btn" onclick="addToCart('Carrot Cake')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-3" data-product-id="slide-3">
+                    <img src="images/cakes/Chocolate Raspberry Mousse Cake.jpeg" alt="" class="img" id="img3">
+                    <div class="img-details">
+                    <a href="#">Chocolate Raspberry Mousse Cake</a>
+                    <button class="add-cart-btn" onclick="addToCart('Chocolate Raspberry Mousse Cake')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-4" data-product-id="slide-4">
+                    <img src="images/cakes/Mango Cake.jpeg" alt="" class="img" id="img4">
+                    <div class="img-details">
+                    <a href="#">Mango Cake</a>
+                    <button class="add-cart-btn" onclick="addToCart('Mango Cake')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-5" data-product-id="slide-5">
+                    <img src="images/cakes/Simple Chocolate Fudge Cake.jpeg" alt="" class="img" id="img5">
+                    <div class="img-details">
+                    <a href="#">Simple Chocolate Fudge Cake</a>
+                    <button class="add-cart-btn" onclick="addToCart('Simple Chocolate Fudge Cake')">Add to Cart</button>
+                </div>
+                </div>
+                <div class="slides-div product-card" id="slide-6" data-product-id="slide-6">
+                    <img src="images/cakes/Strawberry Mousse Cake.jpeg" alt="" class="img" id="img6">
+                    <div class="img-details">
+                    <a href="#">Strawberry Mousse Cake</a>
+                    <button class="add-cart-btn" onclick="addToCart('Strawberry Mousse Cake')">Add to Cart</button>
+                    </div>
+                </div>  
+            </div>
+         </section>
+        
+         <section id="cupcake-section" class="product-section">
+            <div class="cake-heading">
+                <h1>Cupcakes <span>from Wisk & Crumble</span></h1>
+                <a href="#">
+                    <span>Explore More</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+            <div class="cake-slider">
+                <div class="slides-div product-card" id="slide-2-1" data-product-id="slide-2-1">
+                    <img src="images/cupcakes/Apple Pie Cupcakes.jpeg" alt="no img" class="img" id="img2-1">
+                    <div class="img-details">
+                        <a href="#">Apple Pie Cupcake</a>
+                        <button class="add-cart-btn" onclick="addToCart('Apple Pie Cupcake')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-2-2" data-product-id="slide-2-2">
+                    <img src="images/cupcakes/Coconut Cream Cupcakes.jpeg" alt="" class="img" id="img2-2">
+                    <div class="img-details">
+                        <a href="#">Coconut Cream Cupcake</a>
+                        <button class="add-cart-btn" onclick="addToCart('Coconut Cream Cupcake')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-2-3" data-product-id="slide-2-3">
+                    <img src="images/cupcakes/Cookie Butter Cupcakes.jpeg" alt="" class="img" id="img2-3">
+                    <div class="img-details">
+                        <a href="#">Cookie Butter Cupcake</a>
+                        <button class="add-cart-btn" onclick="addToCart('Cookie Butter Cupcake')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-2-4" data-product-id="slide-2-4">
+                    <img src="images/cupcakes/Green Dream Pistachio Cupcakes.jpeg" alt="no img" class="img" id="img2-4">
+                    <div class="img-details">
+                        <a href="#">Green Dream Pistachio Cupcake</a>
+                        <button class="add-cart-btn" onclick="addToCart('Green Dream Pistachio Cupcake')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-2-5" data-product-id="slide-2-5">
+                    <img src="images/cupcakes/Ice Cream Cupcakes.jpeg" alt="" class="img" id="img2-5">
+                    <div class="img-details">
+                        <a href="#">Ice Cream Cupcake</a>
+                        <button class="add-cart-btn" onclick="addToCart('Ice Cream Cupcake')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-2-6" data-product-id="slide-2-6">
+                    <img src="images/cupcakes/Jam Donut Cupcakes.jpeg" alt="" class="img" id="img2-6">
+                    <div class="img-details">
+                        <a href="#">Jam Donut Cupcake</a>
+                        <button class="add-cart-btn" onclick="addToCart('Jam Donut Cupcake')">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+        <section id="cookie-section" class="product-section">
+            <div class="cake-heading">
+                <h1>Cookies <span>from Wisk & Crumble</span></h1>
+                <a href="#">
+                    <span>Explore More</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+            <div class="cake-slider">
+                <div class="slides-div product-card" id="slide-3-1" data-product-id="slide-3-1">
+                    <img src="images/cookies/Brown Butter White Chocolate Matcha Cookies.jpeg" alt="" class="img" id="img3-1">
+                    <div class="img-details">
+                        <a href="#">Brown Butter White Chocolate Matcha Cookies</a>
+                        <button class="add-cart-btn" onclick="addToCart('Brown Butter White Chocolate Matcha Cookies')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-3-2" data-product-id="slide-3-2">
+                    <img src="images/cookies/Chocolate Cherry Cookies.jpeg" alt="" class="img" id="img3-2">
+                    <div class="img-details">
+                        <a href="#">Chocolate Cherry Cookies</a>
+                        <button class="add-cart-btn" onclick="addToCart('Chocolate Cherry Cookies')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-3-3" data-product-id="slide-3-3">
+                    <img src="images/cookies/Cookie Set.jpeg" alt="" class="img" id="img3-3">
+                    <div class="img-details">
+                        <a href="#">Cookies Set</a>
+                        <button class="add-cart-btn" onclick="addToCart('Cookies Set')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-3-4" data-product-id="slide-3-4">
+                    <img src="images/cookies/Double Chocolate Chip Cookies.jpeg" alt="" class="img" id="img3-4">
+                    <div class="img-details">
+                        <a href="#">Double Chocolate Chip Cookies</a>
+                        <button class="add-cart-btn" onclick="addToCart('Double Chocolate Chip Cookies')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-3-5" data-product-id="slide-3-5">
+                    <img src="images/cookies/Peanut Butter Chocolate Swirl Cookies.jpeg" alt="" class="img" id="img3-5">
+                    <div class="img-details">
+                        <a href="#">Peanut Butter Chocolate Swirl Cookies</a>
+                        <button class="add-cart-btn" onclick="addToCart('Peanut Butter Chocolate Swirl Cookies')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-3-6" data-product-id="slide-3-6">
+                    <img src="images/cookies/Red Velvet Cookies.jpeg" alt="" class="img" id="img3-6">
+                    <div class="img-details">
+                        <a href="#">Red Velvet Cookies</a>
+                        <button class="add-cart-btn" onclick="addToCart('Red Velvet Cookies')">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+        <section id="brownie-section" class="product-section">
+            <div class="cake-heading">
+                <h1>Brownies <span>from Wisk & Crumble</span></h1>
+                <a href="#">
+                    <span>Explore More</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+            <div class="cake-slider">
+                <div class="slides-div product-card" id="slide-4-1" data-product-id="slide-4-1">
+                    <img src="images/brownies/Fudgy Triple Chocolate Brownies.jpeg" alt="" class="img" id="img4-1">
+                    <div class="img-details">
+                        <a href="#">Fudgy Triple Chocolate Brownies</a>
+                        <button class="add-cart-btn" onclick="addToCart('Fudgy Triple Chocolate Brownies')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-4-2" data-product-id="slide-4-2">
+                    <img src="images/brownies/Matcha Brownies.jpeg" alt="" class="img" id="img4-2">
+                    <div class="img-details">
+                        <a href="#">Matcha Brownies</a>
+                        <button class="add-cart-btn" onclick="addToCart('Matcha Brownies')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-4-3" data-product-id="slide-4-3">
+                    <img src="images/brownies/Nutty Brownies.jpeg" alt="" class="img" id="img4-3">
+                    <div class="img-details">
+                        <a href="#">Nutty Brownies</a>
+                        <button class="add-cart-btn" onclick="addToCart('Nutty Brownies')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-4-4" data-product-id="slide-4-4">
+                    <img src="images/brownies/Red Velvet Cheesecake Brownies.jpeg" alt="" class="img" id="img4-4">
+                    <div class="img-details">
+                        <a href="#">Red Velvet Cheesecake Brownies</a>
+                        <button class="add-cart-btn" onclick="addToCart('Red Velvet Cheesecake Brownies')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-4-5" data-product-id="slide-4-5">
+                    <img src="images/brownies/Triple Chocolate Espresso Brownies.jpeg" alt="" class="img" id="img4-5">
+                    <div class="img-details">
+                        <a href="#">Triple Chocolate Espresso Brownies</a>
+                        <button class="add-cart-btn" onclick="addToCart('Triple Chocolate Espresso Brownies')">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+        <section id="others" class="product-section">
+            <div class="cake-heading">
+                <h1>More <span>from Wisk & Crumble</span></h1>
+                <a href="#">
+                    <span>Explore More</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+            <div class="cake-slider">
+                <div class="slides-div product-card" id="slide-5-1" data-product-id="slide-5-1">
+                    <img src="images/others/donuts.jpeg" alt="" class="img" id="img5-1">
+                    <div class="img-details">
+                        <a href="#">Donuts</a>
+                        <button class="add-cart-btn" onclick="addToCart('Donuts')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-5-2" data-product-id="slide-5-2">
+                    <img src="images/others/Dry Fruits Laddu.jpeg" alt="" class="img" id="img5-2">
+                    <div class="img-details">
+                        <a href="#">Laddu</a>
+                        <button class="add-cart-btn" onclick="addToCart('Laddu')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-5-3" data-product-id="slide-5-3">
+                    <img src="images/others/Egg Tarts.jpeg" alt="" class="img" id="img5-3">
+                    <div class="img-details">
+                        <a href="#">Egg Tarts</a>
+                        <button class="add-cart-btn" onclick="addToCart('Egg Tarts')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-5-4" data-product-id="slide-5-4">
+                    <img src="images/others/Mᴀᴄᴀʀʀᴏɴs.jpeg" alt="" class="img" id="img5-4">
+                    <div class="img-details">
+                        <a href="#">Macarons</a>
+                        <button class="add-cart-btn" onclick="addToCart('Macarons')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-5-5" data-product-id="slide-5-5">
+                    <img src="images/others/New York Style Bagels.jpeg" alt="" class="img" id="img5-5">
+                    <div class="img-details">
+                        <a href="#">New York Style Bagels</a>
+                        <button class="add-cart-btn" onclick="addToCart('New York Style Bagels')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slides-div product-card" id="slide-5-6" data-product-id="slide-5-6">
+                    <img src="images/others/Strawberry Pie.jpeg" alt="" class="img" id="img5-6">
+                    <div class="img-details">
+                        <a href="#">Strawberry Pie</a>
+                        <button class="add-cart-btn" onclick="addToCart('Strawberry Pie')">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+         <section id="popular" class="product-section">
+                <div class="cake-heading">
+                    <h1>Best Selling <span>from Wisk & Crumble</span></h1>
+                    <a href="#">
+                        <span>Explore More</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+                <div class="cake-slider">
+                    <div class="slides-div best-item" id="bs-1" data-product-id="slide-1">
+                        <img src="images/bestselling/Chocolate Berry Cake.jpeg" alt="Chocolate Berry Cake" class="img">
+                        <div class="img-details"><a href="#">Chocolate Berry Cake</a></div>
+                    </div>
+                    <div class="slides-div best-item" id="bs-2" data-product-id="slide-3-6">
+                        <img src="images/bestselling/Red Velvet Cookies.jpeg" alt="Red Velvet Cookies" class="img">
+                        <div class="img-details"><a href="#">Red Velvet Cookies</a></div>
+                    </div>
+                    <div class="slides-div best-item" id="bs-3" data-product-id="slide-2-1">
+                        <img src="images/bestselling/Apple Pie Cupcakes.jpeg" alt="Apple Pie Cupcakes" class="img">
+                        <div class="img-details"><a href="#">Apple Pie Cupcake</a></div>
+                    </div>
+                    <div class="slides-div best-item" id="bs-4" data-product-id="slide-4-1">
+                        <img src="images/bestselling/Fudgy Triple Chocolate Brownies.jpeg" alt="Fudgy Triple Chocolate Brownies" class="img">
+                        <div class="img-details"><a href="#">Fudgy Triple Chocolate Brownies</a></div>
+                    </div>
+                    <div class="slides-div best-item" id="bs-5" data-product-id="slide-5-4">
+                        <img src="images/bestselling/Macarons.jpeg" alt="Macarons" class="img">
+                        <div class="img-details"><a href="#">Macarons</a></div>
+                    </div>
+                </div>
+            </section>
+
+         <section id="About" class="product-section" style="background-color: #fefefe; padding: 5% 10%;">
+                <div class="cake-heading" style="justify-content: center;">
+                    <h1>About <span>Wisk & Crumble</span></h1>
+                </div>
+                <div style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 18px; line-height: 1.8;">
+                    <p>
+                        At Wisk & Crumbles, we blend tradition and creativity to bring you the finest baked treats.
+                        Whether it's the rich, velvety layers of our cakes, the comforting crunch of our cookies,
+                        or the soft surprise inside our cupcakes, each product is handcrafted with love and the highest quality ingredients.
+                    </p>
+                    <br>
+                    <p>
+                        Our story began with a simple idea — to create sweets that spark joy and leave a lasting taste of celebration.
+                       Today, Crumbly Delights is a family of passionate bakers dedicated to turning every moment into a delightful memory.
+                    </p>
+                </div>
+            </section>
+
+        <section id="contact-us" class="product-section" style="background-color: #f9f9f9; padding: 5% 10%;">
+                <div class="cake-heading" style="justify-content: center;">
+                    <h1>Contact <span>Us</span></h1>
+                </div>
+                <div style="max-width: 800px; margin: 0 auto; font-size: 18px;">
+                    <form action="mailto:govindaupadhyay222@gmail.com" method="post" enctype="text/plain" style="display: flex; flex-direction: column; gap: 20px;">
+                        <input type="text" name="Name" placeholder="Your Name" required style="padding: 1rem; font-size: 16px; border-radius: 8px; border: 1px solid #ccc;">
+                        <input type="email" name="Email" placeholder="Your Email" required style="padding: 1rem; font-size: 16px; border-radius: 8px; border: 1px solid #ccc;">
+                        <textarea name="Message" placeholder="Your Message" rows="5" required style="padding: 1rem; font-size: 16px; border-radius: 8px; border: 1px solid #ccc;"></textarea>
+                        <button type="submit" style="padding: 1rem 2rem; font-size: 18px; background-color: #8C656F; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </section>
+     <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+          <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+            <h2 id="loginTitle">Login</h2>
+            <p id="loginSubtitle" class="muted">Choose your role and sign in.</p>
+
+            <form id="loginForm" class="login-form" onsubmit="return false;">
+              <input type="hidden" id="loginRole" value="customer">
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" type="email" required placeholder="you@example.com" />
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" type="password" required placeholder="••••••••" />
+              <div class="modal-actions">
+                <button type="submit" class="btn-primary" id="submitLogin">Sign in</button>
+                <button type="button" class="btn-clear" id="cancelLogin">Cancel</button>
+              </div>
+              <div id="loginFeedback" class="muted" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+        
+        <!-- REPLACE existing register-modal block with this UPDATED modal -->
+    <div id="register-modal" class="modal-overlay" style="display:none;">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+            <button class="modal-close close-btn" id="close-register" aria-label="Close">&times;</button>
+            <h2 id="registerTitle">Register</h2>
+
+            <form id="register-form" onsubmit="return false;" style="display:flex;flex-direction:column;gap:10px;max-width:420px;">
+                <input type="text" id="register-username" placeholder="Username" required>
+
+                <input type="email" id="register-email" placeholder="Email" required>
+
+                <input type="password" id="register-password" placeholder="Password (min 6 chars)" minlength="6" required>
+
+                <input type="tel" id="register-phone" placeholder="Phone (optional)">
+
+                <textarea id="register-address" placeholder="Address (optional)" rows="3"></textarea>
+
+                <select id="register-role" aria-label="Register as">
+                    <option value="customer">Customer</option>
+                    <option value="baker">Baker</option>
+                </select>
+
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <button id="register-submit" class="btn-primary" style="padding:8px 12px;border-radius:6px;">Register</button>
+                    <button id="close-register-btn" type="button" class="btn-clear" style="padding:8px 12px;border-radius:6px;">Close</button>
+                </div>
+
+                <p id="register-message" style="margin:0;color:#d00;font-size:0.95rem;"></p>
+            </form>
+        </div>
+    </div>
+
+
+
+        <footer>
+            <div class="footer-div main-footer-div">
+                <img id="logo" src="./images/logo.png" alt="Wisk & Crumble">
+                <h4>Wisk & Crumble</h4>
+                <div class="icon-collections">
+                    <div class="icon">
+                        <a target="_blank" href="h">
+                            <i class="fa-brands fa-x-twitter brands"></i>
+                        </a>
+                    </div>
+                    <div class="icon">
+                        <a target="_blank" href="">
+                            <i class="fa-brands fa-facebook-f brands"></i>
+                        </a>
+                    </div>
+                    <div class="icon">
+                        <a target="_blank" href="">
+                            <i class="fa-brands fa-instagram brands"></i>
+                        </a>
+                    </div>
+                    <div class="icon">
+                        <a target="_blank" href="#">
+                            <i class="fa-regular fa-envelope brands"></i>
+                        </a>
+                    </div>
+                </div>
+                <a id="contact-us" class="cart contact-us" href="">Get in touch with us</a>
+            </div>
+            <div class="footer-div">
+                <li class=" main">Quick Links</li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#Catalogue">Catalogue</a></li>
+                <li><a href="#popular">Best Selling</a></li>
+            </div>
+            <div class="footer-div">
+                <li class=" main">For Customer</li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Term and Conditons</a></li>
+                <li><a href="#">Payment and Security</a></li>
+                <li><a href="#">Refund Policy</a></li>
+            </div>
+            <div class="footer-div">
+                <li class=" main">Contact</li>
+                <li>Wisk & Crumbles Pvt. Ltd</li>
+                <li>govindaupadhyay222@gmail.com</li>
+                <li>valemeno223@gmail.com</li>
+                <li><i class="fa-solid fa-phone phone"></i>+91 7864996159</li>
+            </div>
+        </footer>
+    </div>
+    
+<script>
+/*
+  Wisk & Crumble - Authentication Script
+*/
+
+document.addEventListener('DOMContentLoaded', () => {
+  const API_BASE = window.location.hostname.includes("127.0.0.1") 
+    ? "http://127.0.0.1:5000"
+    : "https://your-production-domain.com";
+
+  /* ============================
+     LOGIN DROPDOWN + MODAL
+  ============================ */
+  const loginDropdown = document.getElementById('loginDropdown');
+  const loginBtn = document.getElementById('loginBtn');
+  const loginMenu = document.getElementById('loginMenu');
+  const loginOptions = document.querySelectorAll('.login-option');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalClose = document.getElementById('modalClose');
+  const cancelLogin = document.getElementById('cancelLogin');
+  const loginForm = document.getElementById('loginForm');
+  const loginRoleInput = document.getElementById('loginRole');
+  const loginTitle = document.getElementById('loginTitle');
+  const loginSubtitle = document.getElementById('loginSubtitle');
+  const loginEmailInput = document.getElementById('loginEmail');
+  const loginPasswordInput = document.getElementById('loginPassword');
+  const loginFeedback = document.getElementById('loginFeedback');
+  const urlParams = new URLSearchParams(window.location.search);
+  const showLoginParam = urlParams.get('showLogin');
+  const returnToParam = urlParams.get('returnTo');
+
+  loginBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isHidden = loginMenu.getAttribute('aria-hidden') === 'true' || !loginMenu.classList.contains('visible');
+    loginMenu.setAttribute('aria-hidden', String(!isHidden));
+    loginMenu.classList.toggle('visible', isHidden);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (loginDropdown && !loginDropdown.contains(e.target)) {
+      loginMenu.setAttribute('aria-hidden', 'true');
+      loginMenu.classList.remove('visible');
+    }
+  });
+
+  loginOptions.forEach(opt => {
+    opt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const role = opt.dataset.role || 'customer';
+      openLoginModal(role);
+      loginMenu.setAttribute('aria-hidden', 'true');
+      loginMenu.classList.remove('visible');
+    });
+  });
+
+  function openLoginModal(role = 'customer') {
+    loginRoleInput.value = role;
+    loginTitle.textContent = (role === 'baker') ? 'Baker Login' : 'Customer Login';
+    loginSubtitle.textContent = (role === 'baker')
+      ? 'Sign in to manage your baking listings and orders.'
+      : 'Sign in to place orders and view your purchases.';
+    loginFeedback.textContent = '';
+    loginEmailInput.value = '';
+    loginPasswordInput.value = '';
+    modalOverlay.style.display = 'flex';
+    modalOverlay.setAttribute('aria-hidden', 'false');
+    setTimeout(() => loginEmailInput.focus(), 120);
+  }
+
+  function closeLoginModal() {
+    modalOverlay.style.display = 'none';
+    modalOverlay.setAttribute('aria-hidden', 'true');
+    
+    if (urlParams.has('showLogin')) {
+      const newUrl = window.location.pathname;
+      window.history.pushState({}, '', newUrl);
+    }
+  }
+
+  modalClose?.addEventListener('click', closeLoginModal);
+  cancelLogin?.addEventListener('click', closeLoginModal);
+  modalOverlay?.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeLoginModal();
+  });
+
+  loginForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const role = loginRoleInput.value || 'customer';
+    const email = loginEmailInput.value.trim();
+    const password = loginPasswordInput.value;
+
+    if (!email || !password) {
+      loginFeedback.textContent = 'Please enter email and password.';
+      return;
+    }
+    loginFeedback.textContent = 'Signing in...';
+
+    try {
+      const resp = await fetch(`${API_BASE}/api/login`, { // Use /api/login
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, role })
+      });
+
+      if (resp.ok) {
+        const data = await resp.json();
+        // Use the 'user' object from the response
+        const userObj = { 
+            token: data.access_token, 
+            email: data.user.email, 
+            role: data.user.role, 
+            username: data.user.username 
+        };
+        localStorage.setItem('wisk_user', JSON.stringify(userObj));
+        loginFeedback.textContent = 'Signed in successfully 🎉';
+        updateAfterLogin(userObj.username, userObj.role); // Use username
+
+        setTimeout(() => {
+          closeLoginModal();
+          if (returnToParam) {
+            window.location.href = returnToParam;
+          }
+        }, 700);
+      } else {
+        const err = await resp.json().catch(() => ({}));
+        loginFeedback.textContent = err.msg || err.message || 'Login failed';
+      }
+    } catch (err) {
+      loginFeedback.textContent = 'Unable to reach server.';
+      console.error(err);
+    }
+  });
+
+  function updateAfterLogin(username, role) { // Changed from email to username
+    const wrapper = document.getElementById('loginDropdown');
+    wrapper.innerHTML = `
+      <button class="login-btn user-btn" id="userBtn">${escapeHtml(username)} <i class="fa-solid fa-caret-down"></i></button>
+      <div class="login-menu user-menu" id="userMenu" aria-hidden="true">
+        <button id="myOrdersBtn">My Orders</button>
+        <button id="viewAccount">Account</button>
+        <button id="signOutBtn">Sign out</button>
+      </div>
+    `;
+    const userBtn = document.getElementById('userBtn');
+    const userMenu = document.getElementById('userMenu');
+    
+    userBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userMenu.classList.toggle('visible');
+    });
+    
+    document.addEventListener('click', (e) => {
+      if (userMenu && !userMenu.contains(e.target) && !userBtn.contains(e.target)) {
+         userMenu.classList.remove('visible');
+      }
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click', () => {
+      localStorage.removeItem('wisk_user');
+      window.location.reload();
+    });
+    
+    document.getElementById('viewAccount').addEventListener('click', () => {
+      const user = JSON.parse(localStorage.getItem('wisk_user'));
+      alert(`Username: ${user.username}\nEmail: ${user.email}\nRole: ${user.role}`);
+    });
+    
+    document.getElementById('myOrdersBtn').addEventListener('click', () => {
+      window.location.href = 'orders.html';
+    });
+  }
+
+  // Restore login state
+  let userIsLoggedIn = false;
+  try {
+    const saved = JSON.parse(localStorage.getItem('wisk_user') || 'null');
+    if (saved && saved.token && saved.username) { // Check for token and username
+      updateAfterLogin(saved.username, saved.role || 'customer');
+      userIsLoggedIn = true;
+    }
+  } catch (e) {}
+
+  if (showLoginParam && !userIsLoggedIn) {
+    openLoginModal(showLoginParam === 'baker' ? 'baker' : 'customer');
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>"'`=\/]/g, s => (
+      { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x39;','/':'&#x2F;','`':'&#x60;','=':'&#x3D;' }[s]
+    ));
+  }
+
+  window.openLoginModal = openLoginModal;
+
+  /* ============================
+     REGISTER MODAL
+  ============================ */
+const registerBtn = document.getElementById("register-btn");
+const registerModal = document.getElementById("register-modal");
+const closeRegister = document.getElementById("close-register");
+const closeRegisterBtn = document.getElementById("close-register-btn");
+const submitRegister = document.getElementById("register-submit");
+const msg = document.getElementById("register-message");
+
+registerBtn?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  registerModal.style.display = "flex";
+  registerModal.setAttribute('aria-hidden', 'false');
+  loginMenu.setAttribute('aria-hidden', 'true');
+  loginMenu.classList.remove('visible');
+});
+
+const hideRegisterModal = () => {
+  registerModal.style.display = "none";
+  registerModal.setAttribute('aria-hidden', 'true');
+};
+
+closeRegister?.addEventListener("click", hideRegisterModal);
+closeRegisterBtn?.addEventListener("click", hideRegisterModal);
+
+submitRegister?.addEventListener("click", async (ev) => {
+  ev.preventDefault();
+  msg.textContent = "";
+  msg.style.color = "red";
+
+  const username = document.getElementById("register-username").value.trim();
+  const email = document.getElementById("register-email").value.trim();
+  const password = document.getElementById("register-password").value;
+  const phone = document.getElementById("register-phone").value.trim();
+  const address = document.getElementById("register-address").value.trim();
+  const role = document.getElementById("register-role").value || "customer";
+
+  // Minimal client-side validation
+  if (!username || !email || !password) {
+    msg.textContent = "Username, email and password are required.";
+    return;
+  }
+  if (password.length < 6) {
+    msg.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  // Prepare payload matching backend auth.register
+  const payload = {
+    username,
+    email,
+    password,
+    phone: phone || null,
+    address: address || null,
+    role
+  };
+
+  try {
+    const res = await fetch(`${API_BASE}/api/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (res.status === 201 || res.ok) {
+      // Backend returns access_token and user object (see auth.py)
+      const access_token = data.access_token || data.token || data.accessToken;
+      const userObj = data.user || null;
+
+      // Save in localStorage in the shape other parts of your frontend expect
+      const storageObject = {
+        token: access_token,
+        access_token: access_token,
+        username: userObj ? userObj.username : username,
+        email: userObj ? userObj.email : email,
+        role: userObj ? userObj.role : role,
+        user: userObj || null
+      };
+      localStorage.setItem('wisk_user', JSON.stringify(storageObject));
+      if (userObj) localStorage.setItem('user', JSON.stringify(userObj));
+
+      msg.style.color = "green";
+      msg.textContent = "Registration successful — signed in.";
+
+      // Update UI and close modal
+      updateAfterLogin(storageObject.username, storageObject.role);
+      setTimeout(() => { hideRegisterModal(); }, 900);
+    } else {
+      const errMsg = data.msg || data.error || data.message || "Registration failed";
+      msg.textContent = errMsg;
+      console.warn("Register error response:", data);
+    }
+  } catch (err) {
+    console.error("Register network error:", err);
+    msg.textContent = "Network/server error. See console.";
+  }
+});
+
+});
+
+</script>
+
+</body>
+</html>
